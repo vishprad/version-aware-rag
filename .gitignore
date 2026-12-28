@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.env
+.pytest_cache/
+
+# macOS folder metadata
+.DS_Store
+
+# Personal study notes (kept locally, not published)
+docs/LEARNING_NOTES.md

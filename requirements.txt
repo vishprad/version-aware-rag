@@ -1,0 +1,21 @@
+# Database: talk to Postgres, and teach Python about the "vector" column type
+psycopg[binary]>=3.2
+pgvector>=0.3
+
+# Embeddings: turn text into numbers, runs locally for free
+sentence-transformers>=3.0
+tiktoken>=0.7
+
+# LLM clients: Ollama (free, local) now; Claude API optional later
+ollama>=0.4
+anthropic>=0.40
+
+# Backend + frontend
+fastapi>=0.115
+uvicorn[standard]>=0.30
+streamlit>=1.40
+
+# Settings + tests
+python-dotenv>=1.0
+pytest>=8.0
+certifi

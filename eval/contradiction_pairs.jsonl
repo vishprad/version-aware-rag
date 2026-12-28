@@ -1,0 +1,30 @@
+{"a": "Employees may work fully remotely, without needing manager approval.", "b": "Employees are required to work on-site at a Kestrel office at least 3 days per week.", "contradiction": true, "note": "corpus: remote vs on-site"}
+{"a": "Employees who work remotely may claim a one-time home office stipend of $750.", "b": "Employees who work remotely may claim a one-time home office stipend of $500.", "contradiction": true, "note": "corpus: stipend amount"}
+{"a": "Full-time employees receive 25 days of paid vacation per year.", "b": "Full-time employees receive 20 days of paid vacation per year.", "contradiction": true, "note": "number change"}
+{"a": "The probation period is 3 months.", "b": "The probation period is 6 months.", "contradiction": true, "note": "number change"}
+{"a": "Alcohol is never reimbursed.", "b": "Alcohol is always reimbursed as a business expense.", "contradiction": true, "note": "negation"}
+{"a": "Overtime must be agreed with your manager in advance.", "b": "Overtime does not need any approval.", "contradiction": true, "note": "negation"}
+{"a": "Laptops must have disk encryption.", "b": "Disk encryption is optional on company laptops.", "contradiction": true, "note": "must vs optional"}
+{"a": "Passwords must be at least 14 characters long.", "b": "Passwords must be at least 8 characters long.", "contradiction": true, "note": "number change"}
+{"a": "Sick leave does not carry over between years.", "b": "Unused sick leave carries over to the next year.", "contradiction": true, "note": "negation"}
+{"a": "Report a lost laptop to IT within 24 hours.", "b": "Report a lost laptop to IT within one week.", "contradiction": true, "note": "time change"}
+{"a": "Customer data may be copied to personal devices for convenience.", "b": "Customer data must never be copied to personal devices.", "contradiction": true, "note": "may vs never"}
+{"a": "Parental leave is 16 weeks, fully paid.", "b": "Parental leave is 12 weeks, fully paid.", "contradiction": true, "note": "number change"}
+{"a": "Every employee receives a company laptop.", "b": "Every employee receives a company laptop, which is replaced every 3 years.", "contradiction": false, "note": "extra detail"}
+{"a": "Outside core hours you may arrange your day as you see fit.", "b": "Employees are required to work on-site at a Kestrel office at least 3 days per week.", "contradiction": false, "note": "when vs where: compatible"}
+{"a": "If something is unclear, write to the People team at people@kestrel.example.", "b": "Questions go to it-help@kestrel.example.", "contradiction": false, "note": "different teams: compatible"}
+{"a": "You are entitled to 10 days of paid sick leave per year.", "b": "Passwords must be at least 14 characters long.", "contradiction": false, "note": "unrelated"}
+{"a": "Request vacation at least two weeks in advance.", "b": "Vacation requests should be made two weeks ahead of time.", "contradiction": false, "note": "paraphrase"}
+{"a": "Expenses under $300 can be claimed without prior approval.", "b": "Expenses of $300 or more need written approval from your manager.", "contradiction": false, "note": "complementary rules"}
+{"a": "On remote days, the company VPN must be switched on.", "b": "When working remotely you must use the company VPN.", "contradiction": false, "note": "paraphrase"}
+{"a": "Employees who work remotely may claim a home office stipend.", "b": "Employees are required to work on-site at least 3 days per week.", "contradiction": false, "note": "remote days still exist: compatible"}
+{"a": "Use the company password manager for all work accounts.", "b": "Multi-factor authentication is mandatory for email.", "contradiction": false, "note": "different rules, compatible"}
+{"a": "The standard working week is 40 hours.", "b": "Core collaboration hours are 10:00 to 16:00.", "contradiction": false, "note": "compatible"}
+{"a": "Unused vacation days are paid out in your final salary.", "b": "Return your laptop on or before your last day.", "contradiction": false, "note": "unrelated, same context"}
+{"a": "Equipment bought with the stipend belongs to the employee.", "b": "Peripherals bought with the stipend must be compatible with the company laptop.", "contradiction": false, "note": "compatible"}
+{"a": "Harassment is not tolerated.", "b": "Report concerns anonymously through the ethics hotline.", "contradiction": false, "note": "compatible"}
+{"a": "The notice period after probation is 4 weeks.", "b": "During probation, either side may end the employment with one week of notice.", "contradiction": false, "note": "different periods: compatible"}
+{"a": "Every employee must spend one week per quarter working in person at a Kestrel office.", "b": "Kestrel is a remote-first company.", "contradiction": false, "note": "same document, compatible"}
+{"a": "Laptops must lock automatically after 5 minutes of inactivity.", "b": "Do not install unapproved software.", "contradiction": false, "note": "unrelated"}
+{"a": "Carried-over vacation days expire on 31 March.", "b": "You may carry over up to 5 unused days into the next year.", "contradiction": false, "note": "complementary"}
+{"a": "Delete local copies of customer data within 30 days after a project ends.", "b": "Confidential documents may only be shared through approved company tools.", "contradiction": false, "note": "unrelated"}

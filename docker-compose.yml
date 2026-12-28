@@ -1,0 +1,21 @@
+# Runs Postgres with the pgvector extension in a container.
+# Start:  docker compose up -d      Stop:  docker compose down
+# Your data survives restarts because it lives in the "pgdata" volume.
+services:
+  db:
+    image: pgvector/pgvector:pg17   # Postgres 17 with pgvector preinstalled
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: rag        # local dev only, never use in production
+      POSTGRES_DB: rag
+    ports:
+      - "5432:5432"                 # your Mac's port 5432 -> the container
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag"]
+      interval: 2s
+      retries: 15
+
+volumes:
+  pgdata:

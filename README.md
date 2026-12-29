@@ -5,7 +5,7 @@ applies to *your* date or *your* library version, with the version named and eve
 
 **Python · FastAPI · PostgreSQL + pgvector · bge-small embeddings · cross-encoder reranker · Ollama (llama3.2, qwen2.5) · Streamlit · pytest (99 tests)**
 
-- **Tested on unseen questions:** 30 questions written by another model (GPT) from a topic list, never used during development
+- **Tested on unseen questions:** 30 new questions written from a topic list only, never used during development
 - **HR policies:** correct answers **33% → 93%** vs plain RAG on those unseen questions; chunks from outdated versions **42% → 0%**
 - **Real pandas docs (1.5 → 2.2):** outdated chunks **38% → 0%**, but accuracy stays at plain-RAG level (**67%** vs 73%):
   on new wording the right section is found only half the time. That's the open problem (see Next steps)
@@ -28,7 +28,7 @@ filtering, attribution, a change log, contradiction detection, hybrid search and
 
 ### Held-out test: 30 unseen questions
 
-Written by GPT from a list of topics only (it never saw the documents, the code or the development questions),
+Written from a list of topics only, without seeing the documents, the code or the development questions,
 then graded with answer keys taken from the documents and read by hand. Plain RAG = no version filter, no hybrid
 search, same embeddings and models.
 
@@ -40,7 +40,7 @@ search, same embeddings and models.
 
 - **HR:** plain RAG answers 20 vacation days and a $500 stipend (outdated) and can't answer "in July 2025"
   questions; the version filter fixes all of that. The one miss: "what changed in the learning budget since 2024?" was refused.
-- **pandas:** no chunk from the wrong version is retrieved any more, but GPT's wording ("rows that don't match after
+- **pandas:** no chunk from the wrong version is retrieved any more, but new wording ("rows that don't match after
   a merge") often doesn't reach the right section ("Merge result indicator"), so the model answers from nearby text.
 - The first run, before the reranker and embedding change, scored the same on HR (14/15) and 11/15 on pandas.
   Those changes were chosen on the development set. 15 questions per set: one question ≈ 7%.
@@ -207,7 +207,7 @@ flowchart LR
 - **Hybrid search with Reciprocal Rank Fusion.** Meaning search misses exact names like `'h'` or `case_when`;
   Postgres full-text catches them. Each method's top hit is always kept, because RRF alone dropped a keyword-only #1.
 - **A held-out test before any claim.** The development scores (100% / 96%) were fitted to questions written
-  alongside the system, so 30 unseen questions from another model were frozen, graded from the documents and run once.
+  alongside the system, so 30 unseen questions written from a topic list were frozen, graded from the documents and run once.
   They confirmed the version filter (HR 33% → 93%) and exposed a retrieval gap on pandas.
 - **Reranker kept on development evidence.** It lifted the best section to #1 more often (pandas 76% → 84%) and fixes the
   *order* of what search finds, but not what search misses. A better embedding model (bge-small) scored the same as
@@ -260,7 +260,7 @@ Evaluate and test:
 - **Close the pandas retrieval gap.** On unseen wording the right section is found only half the time. Query rewriting
   (the LLM first turns the question into documentation-style terms, e.g. "merge indicator, left_only") or a larger
   embedding model would target this directly. Judge on the development set, then a *new* held-out set.
-- **More held-out questions, written by people.** 15 per set is small (one question ≈ 7%), and GPT's questions are
+- **More held-out questions.** 15 per set is small (one question ≈ 7%), and these questions are
   cleaner than real users'.
 - **Refuse when nothing matches.** Out-of-scope refusals on the pandas development set are the weakest score (67%).
   A minimum-relevance check before answering, enforced in code, would catch most of these.

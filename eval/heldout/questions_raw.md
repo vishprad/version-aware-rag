@@ -1,6 +1,6 @@
-# GPT-written held-out questions (verbatim, as pasted on 2026-12-29)
+# Held-out questions (verbatim, as received on 2026-12-29)
 
-Written by GPT from the topic list only (it did not see the documents, the development questions or the code).
+Written from the topic list only, without seeing the documents, the development questions or the code.
 System frozen at commit cb8fc7c.
 
 ## Part A — HR Assistant

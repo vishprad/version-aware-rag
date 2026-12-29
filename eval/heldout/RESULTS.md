@@ -1,6 +1,6 @@
 # Held-out results (run once, 2026-12-29, system at commit cb8fc7c)
 
-30 GPT-written questions, never used during development. Shipped setup: version-aware + hybrid search,
+30 questions written from a topic list, never used during development. Shipped setup: version-aware + hybrid search,
 llama3.2 (HR) and qwen2.5:7b (pandas). Plain RAG = no version filter, no hybrid, same models.
 
 | | HR: plain RAG | HR: shipped | pandas: plain RAG | pandas: shipped |

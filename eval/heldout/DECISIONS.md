@@ -1,12 +1,12 @@
 # Held-out set: decisions made BEFORE the run
 
-Source: 30 questions written by GPT from a topic list only (`gpt_questions_raw.md`, verbatim).
+Source: 30 questions written from a topic list only (`questions_raw.md`, verbatim).
 System frozen at commit `cb8fc7c`. Each set is run once. No code, prompt or setting changes after seeing results.
 
 **Dropped:** none. All 30 questions are gradeable from the documents.
 
-**Answer keys** were written from the documents (`hr_questions.jsonl`, `pandas_questions.jsonl`). Changes to GPT's own labels:
-- **B12 (pivot table) and B13 (pie chart):** GPT labelled them out of scope, but the included release notes do mention
+**Answer keys** were written from the documents (`hr_questions.jsonl`, `pandas_questions.jsonl`). Changes to the question writer's own labels:
+- **B12 (pivot table) and B13 (pie chart):** labelled out of scope by the question writer, but the included release notes do mention
   `pivot_table` and plotting (bug fixes only, no how-to). Graded as correct if the assistant refuses **or** names the
   right function (`pivot_table`, `.plot.pie`).
 - **A3 and A4:** the current handbook and the IT policy disagree (remote work; $750 vs $500 stipend), so a conflict warning

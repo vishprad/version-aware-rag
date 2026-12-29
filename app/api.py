@@ -39,6 +39,7 @@ class AskRequest(BaseModel):
     as_of: date | None = Field(None, description="Override the as-of date (default: from the question, else today)")
     corpus: Literal["handbook", "pandas"] = Field("handbook", description="Which document collection to ask")
     hybrid: bool = Field(True, description="Meaning + keyword search (Stage 12b); False = meaning only")
+    rerank: bool = Field(True, description="A cross-encoder re-orders the top 20 hybrid results (needs hybrid)")
 
 
 class Source(BaseModel):
@@ -99,7 +100,8 @@ def ask(req: AskRequest):
     """Retrieve the closest chunks, then let the LLM answer from them, with citations."""
     with use_corpus(req.corpus):
         a = answer(req.question, k=req.k, plain=not req.version_aware, as_of=req.as_of,
-                   hybrid=req.hybrid and req.version_aware)
+                   hybrid=req.hybrid and req.version_aware,
+                   rerank=req.rerank and req.hybrid and req.version_aware)
     return AskResponse(
         question=a.question,
         answer=a.text,

@@ -6,6 +6,8 @@ Stage 8: version-aware search: only chunks from versions in force on the
 Stage 12b: hybrid search (optional): meaning search + keyword search, merged with
          Reciprocal Rank Fusion. Embeddings miss exact phrases in tables
          ('"M", "month end frequency"'); keyword search catches them.
+Reranking (optional, after hybrid): a cross-encoder re-reads the top 20 candidates
+         next to the question and picks the best k (app/rerank.py).
 
 Run:  python -m app.retrieve "How many vacation days do I get?"            (version-aware)
       python -m app.retrieve --plain "How many vacation days do I get?"    (baseline)
@@ -16,6 +18,7 @@ from datetime import date
 
 from app.db import connect
 from app.embed import embed_query
+from app.rerank import CANDIDATES, rerank as rerank_chunks
 
 
 @dataclass
@@ -101,9 +104,11 @@ def rrf(rankings: list[list[int]]) -> list[int]:
     return sorted(scores, key=lambda i: -scores[i])
 
 
-def hybrid_search(question: str, k: int = 5, as_of: date | None = None) -> list[Retrieved]:
+def hybrid_search(question: str, k: int = 5, as_of: date | None = None,
+                  rerank: bool = False) -> list[Retrieved]:
     q, as_of = embed_query(question), as_of or date.today()
-    n = k * 4                                    # each method proposes 4x more than we keep
+    keep = CANDIDATES if rerank else k            # with a reranker: hand it 20 candidates, keep k later
+    n = max(k * 4, keep)                          # each method proposes 4x more than we keep
     with connect() as conn:
         conn.execute("SET LOCAL hnsw.iterative_scan = strict_order")
         vec = [r[0] for r in conn.execute(VECTOR_IDS_SQL, {"q": q, "as_of": as_of, "n": n})]
@@ -112,18 +117,20 @@ def hybrid_search(question: str, k: int = 5, as_of: date | None = None) -> list[
         # (the alias table, found by keywords alone) lost to chunks ranked ~#10 by both.
         # Rule: each method's own top pick is always kept; RRF fills the remaining places.
         must = list(dict.fromkeys(lst[0] for lst in (vec, kw) if lst))
-        top = (must + [i for i in rrf([vec, kw]) if i not in must])[:k]
+        top = (must + [i for i in rrf([vec, kw]) if i not in must])[:keep]
         rows = {r[-1]: r for r in conn.execute(BY_IDS_SQL, {"q": q, "ids": top})}
-    return [Retrieved(r[0], r[1], r[2], r[3], r[4], str(r[5]), float(r[6]),
-                      str(r[7]) if r[7] else None, r[8], r[9]) for r in (rows[i] for i in top)]
+    found = [Retrieved(r[0], r[1], r[2], r[3], r[4], str(r[5]), float(r[6]),
+                       str(r[7]) if r[7] else None, r[8], r[9]) for r in (rows[i] for i in top)]
+    return rerank_chunks(question, found, k) if rerank else found
 
 
 def search(question: str, k: int = 5, as_of: date | None = None, plain: bool = False,
-           hybrid: bool = False) -> list[Retrieved]:
+           hybrid: bool = False, rerank: bool = False) -> list[Retrieved]:
     """plain=True: Stage 3 baseline. Otherwise filter to versions in force on as_of (default today).
-    hybrid=True (Stage 12b): version filter + meaning search + keyword search."""
+    hybrid=True (Stage 12b): version filter + meaning search + keyword search.
+    rerank=True (with hybrid): a cross-encoder picks the best k of the top 20."""
     if hybrid and not plain:
-        return hybrid_search(question, k, as_of)
+        return hybrid_search(question, k, as_of, rerank)
     q = embed_query(question)
     with connect() as conn:
         if plain:

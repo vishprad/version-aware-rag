@@ -22,7 +22,7 @@ from itertools import combinations
 import numpy as np
 from sentence_transformers import CrossEncoder
 
-from app.embed import embed_texts
+from app.embed import embed_compare as embed_texts   # MiniLM, whatever the search model
 
 NLI_MODEL = "cross-encoder/nli-deberta-v3-base"   # labels: 0 contradiction, 1 entailment, 2 neutral
 NLI_THRESHOLD = 0.8      # how sure the model must be before we warn the user

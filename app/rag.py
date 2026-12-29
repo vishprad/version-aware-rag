@@ -181,7 +181,7 @@ def remove_copied_dots(text: str) -> str:
 
 
 def answer(question: str, k: int = 5, plain: bool = False, as_of: date | None = None,
-           check_conflicts: bool | None = None, hybrid: bool = False) -> Answer:
+           check_conflicts: bool | None = None, hybrid: bool = False, rerank: bool = False) -> Answer:
     """plain=True: Stage 3-6 baseline (all versions). Otherwise version-aware (Stage 8):
     search only versions in force on as_of (given, or read from the question, or today).
     Stage 12b: in the pandas corpus, "pandas 1.5" in the question sets as_of to that release date."""
@@ -195,7 +195,7 @@ def answer(question: str, k: int = 5, plain: bool = False, as_of: date | None = 
             (lib_version, as_of), from_q = found, True
         else:
             as_of, from_q = extract_as_of(question)
-    sources = search(question, k=k, as_of=as_of, plain=plain, hybrid=hybrid)   # Retrieve
+    sources = search(question, k=k, as_of=as_of, plain=plain, hybrid=hybrid, rerank=rerank)   # Retrieve
     conflicts = []
     if plain:                                                          # Augment + Generate
         text = generate(SYSTEM_PROMPT, build_prompt(question, sources))

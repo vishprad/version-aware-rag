@@ -15,7 +15,7 @@ from eval.run_eval import RESULTS, attributed, conflict_scores, grade, load_ques
 
 RUNS = [("baseline", "Plain RAG"), ("version_aware", "+ Date filter"),
         ("attributed", "+ Names the version"), ("final", "+ Conflict warnings"),
-        ("final_hybrid", "+ Hybrid search (final)")]
+        ("final_hybrid", "+ Hybrid search")]
 PANDAS_RUNS = [("pandas_baseline", "Plain RAG"), ("pandas_version_aware", "Version-aware"),
                ("pandas_hybrid", "Version-aware + hybrid")]
 PANDAS_QUESTIONS = Path("eval/pandas_questions.jsonl")

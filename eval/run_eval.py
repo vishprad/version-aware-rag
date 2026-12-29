@@ -116,17 +116,18 @@ def judge(q: dict, answer_text: str) -> int:
 
 
 def run(name: str, use_judge: bool, limit: int | None = None, plain: bool = False,
-        corpus: str = "handbook", questions_path: Path = QUESTIONS, hybrid: bool = False) -> Path:
+        corpus: str = "handbook", questions_path: Path = QUESTIONS, hybrid: bool = False,
+        rerank: bool = False) -> Path:
     with use_corpus(corpus):
-        return _run(name, use_judge, limit, plain, questions_path, hybrid)
+        return _run(name, use_judge, limit, plain, questions_path, hybrid, rerank)
 
 
-def _run(name, use_judge, limit, plain, questions_path, hybrid=False) -> Path:
+def _run(name, use_judge, limit, plain, questions_path, hybrid=False, rerank=False) -> Path:
     questions = load_questions(questions_path)[:limit]
     rows = []
     for i, q in enumerate(questions, 1):
         t0 = time.perf_counter()
-        a = answer(q["question"], plain=plain, hybrid=hybrid)
+        a = answer(q["question"], plain=plain, hybrid=hybrid, rerank=rerank)
         seconds = round(time.perf_counter() - t0, 2)
         row = {
             "id": q["id"], "category": q["category"], "question": q["question"],
@@ -195,6 +196,9 @@ if __name__ == "__main__":
     p.add_argument("--plain", action="store_true", help="baseline: search all versions (Stages 3-6)")
     p.add_argument("--corpus", default="handbook", choices=["handbook", "pandas"])
     p.add_argument("--hybrid", action="store_true", help="Stage 12b: meaning + keyword search")
+    p.add_argument("--rerank", action="store_true", help="cross-encoder reranks the top 20 (needs --hybrid)")
+    p.add_argument("--questions", help="question file (default: the development set of the corpus)")
     args = p.parse_args()
-    qpath = Path("eval/pandas_questions.jsonl") if args.corpus == "pandas" else QUESTIONS
-    run(args.name, args.judge, args.limit, args.plain, args.corpus, qpath, args.hybrid)
+    qpath = Path(args.questions) if args.questions else (
+        Path("eval/pandas_questions.jsonl") if args.corpus == "pandas" else QUESTIONS)
+    run(args.name, args.judge, args.limit, args.plain, args.corpus, qpath, args.hybrid, args.rerank)

@@ -42,3 +42,14 @@ def test_ingest_skips_already_stored_files():
 
 def test_ingest_missing_file_gives_404():
     assert client.post("/ingest", json={"paths": ["data/nope.md"]}).status_code == 404
+
+
+def test_reranker_is_on_by_default_and_needs_hybrid(monkeypatch):
+    seen = []
+    def fake_answer(question, k, plain=False, as_of=None, **kw):
+        seen.append(kw)
+        return Answer(question, "ok", [], cited=[])
+    monkeypatch.setattr(api, "answer", fake_answer)
+    client.post("/ask", json={"question": "How long is probation?"})
+    client.post("/ask", json={"question": "How long is probation?", "hybrid": False})
+    assert seen[0]["rerank"] is True and seen[1]["rerank"] is False

@@ -102,7 +102,7 @@ def footer(data: dict) -> str:
         return "📝 Answered from the change log"
     if data.get("mode") == "plain":
         return "🔎 Plain search: all versions mixed (baseline)"
-    search = "hybrid search" if data.get("hybrid") else "meaning search"
+    search = "hybrid search + reranker" if data.get("hybrid") else "meaning search"
     if data.get("library_version"):
         return f"🐼 Answered for pandas {data['library_version']} (docs as of its release, {data['as_of']}) · {search}"
     where = "from your question" if data.get("as_of_from_question") else "today"
